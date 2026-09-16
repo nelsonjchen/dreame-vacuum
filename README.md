@@ -1,3 +1,10 @@
+# L50 Ultra maintenance fork
+
+This fork tracks upstream [Tasshack/dreame-vacuum](https://github.com/Tasshack/dreame-vacuum) releases for the villa's L50 Ultra,
+with a few local fixes and regression tests on top. See [validation and installation notes](docs/fork-validation.md).
+
+---
+
 <center>
 <div align="center">
 
