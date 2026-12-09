@@ -121,3 +121,15 @@ an observed fault on Nelson's L50 or a new device capability.
 
 See [the L50 plugin audit](l50-plugin-audit.md) for verified model provenance,
 protocol comparisons, the room-order fix, and hardware validation steps.
+
+## 2026-12-09 rebase onto upstream v2.0.3
+
+Rebased the fork's commits from v2.0.0b25 onto upstream `v2.0.3` (fec086c). Reasons: the Villa L50 stalled for 20–480 minutes at a
+time on b25 while Matter kept reporting live state; v2.0.1 adds the cloud reliability fixes (#1825: guarded request workers, MQTT
+client recreation after a failed reconnect, retry of server-side login errors) plus MQTT callback error logging.
+
+- Upstream now includes the room-order `@property` fix and its own failed-setup cleanup, so the fork's code delta is only the
+  device-key index validation in `dreame/types.py` plus metadata.
+- `tests/test_lifecycle.py` is skipped: it targeted the fork's previous `async_shutdown` implementation. Porting its
+  cancelled-setup ordering guarantees onto v2.0.3 is a follow-up.
+- Pre-rebase main is preserved as branch `backup/main-20261209` (1d36a99).

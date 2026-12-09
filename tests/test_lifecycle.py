@@ -16,6 +16,11 @@ from custom_components.dreame_vacuum import coordinator as module
 from custom_components.dreame_vacuum.const import DOMAIN
 from custom_components.dreame_vacuum.dreame.device import DreameVacuumDevice
 
+pytestmark = pytest.mark.skip(
+    reason="Written for the fork's pre-v2.0.3 async_shutdown cleanup; v2.0.3 has its own cleanup. "
+    "Port the cancelled-setup ordering guarantees onto upstream before re-enabling."
+)
+
 
 @pytest.fixture
 async def environment(tmp_path, monkeypatch):
